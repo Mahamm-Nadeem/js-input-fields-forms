@@ -1,0 +1,239 @@
+/* --- Reset & Global Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.4s ease;
+}
+
+/* --- Typography --- */
+h1 {
+    color: #1a2a3a;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+p {
+    color: #64748b;
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* --- Main Responsive Layout Container --- */
+.container {
+    display: grid;
+    grid-template-columns: 1fr; /* Defaults to single column on mobile screens */
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* --- Card Components --- */
+.task-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* Stretches forms and inputs evenly across card */
+    justify-content: flex-start;
+    text-align: left;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-color: #3498db;
+}
+
+h3 {
+    margin-bottom: 20px;
+    color: #1e293b;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+/* --- Form Control Elements --- */
+.form-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #475569;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333333;
+    background-color: #ffffff;
+    outline: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #3498db;
+}
+
+/* Task 2 Active State styling */
+.focus-active {
+    background-color: #e8f8f5 !important;
+    border-color: #1abc9c !important;
+}
+
+.result-text {
+    font-style: italic;
+    color: #64748b;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.standard-margin {
+    margin-bottom: 20px;
+}
+
+#liveDisplay {
+    font-weight: 700;
+    color: #2c3e50;
+    font-style: normal;
+    word-break: break-all;
+}
+
+/* --- UI Interactive Elements --- */
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    width: 100%; 
+    max-width: 180px;
+    margin: 10px auto 0 auto; /* Horizontally centers all buttons inside wrappers */
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#clearBtn {
+    background-color: #e74c3c;
+}
+
+#clearBtn:hover {
+    background-color: #c0392b;
+}
+
+/* --- Layout Media Breakpoints --- */
+
+/* Tablet View (2 Columns) */
+@media (min-width: 640px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop View (3 Columns + Centered Bottom Row Symmetry) */
+@media (min-width: 1024px) {
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        max-width: 1100px;
+    }
+
+    .task-card {
+        width: calc(33.333% - 14px); 
+        flex-grow: 0; 
+    }
+}
+
+/* --- Dark Mode Adaptive Styles --- */
+
+body.dark-mode h1 {
+    color: #ffffff;
+}
+
+body.dark-mode > p {
+    color: #94a3b8;
+}
+
+body.dark-mode .task-card {
+    background: #1e293b; 
+    border-color: #334155;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode label {
+    color: #cbd5e1;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode input[type="password"] {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #ffffff;
+}
+
+body.dark-mode input[type="text"]:focus,
+body.dark-mode input[type="password"]:focus {
+    border-color: #3498db;
+}
+
+body.dark-mode .result-text {
+    color: #94a3b8;
+}
+
+body.dark-mode #liveDisplay {
+    color: #ffffff;
+}
+
+body.dark-mode .focus-active {
+    background-color: #112e2b !important;
+    border-color: #1abc9c !important;
+    color: #ffffff !important;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4 - Input Fields & Forms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>JavaScript Practice Dashboard</h1>
+    <p>Assignment 4: Input Fields & Forms</p>
+
+    <div class="container">
+        <div class="task-card">
+            <h3>Live Mirroring</h3>
+            <div class="form-group">
+                <label for="liveInput">Type something:</label>
+                <input type="text" id="liveInput" placeholder="Type to see live updates...">
+            </div>
+            <p class="result-text">Live Output: <span id="liveDisplay"></span></p>
+        </div>
+
+        <div class="task-card">
+            <h3>Element Focus</h3>
+            <div class="form-group">
+                <label for="focusInput">Click inside this field:</label>
+                <input type="text" id="focusInput" placeholder="Changes background color...">
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>Element Blur</h3>
+            <div class="form-group">
+                <label for="blurInput">Click inside then outside:</label>
+                <input type="text" id="blurInput" placeholder="Triggers an alert box...">
+            </div>
+        </div>
+
+        <div class="task-card">
+            <h3>Secure Login</h3>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required placeholder="Enter password">
+                </div>
+                <button type="submit" id="submitBtn">Login</button>
+            </form>
+        </div>
+
+        <div class="task-card">
+            <h3>Clear Workspace</h3>
+            <p class="result-text standard-margin">Wipe values out of all workspace fields instantly.</p>
+            <button type="button" id="clearBtn">Clear Fields</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
